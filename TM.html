@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TM Digital Tech</title>
+  <meta name="description" content="TM Digital Tech - Web Development, Digital Marketing, Graphic Design, UI/UX" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #071029;
+      color: #fff;
+      font-size: 25px;
+    }
+
+    .glass {
+      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      display: block;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+
+    .text-white-80 {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .testimonial-card {
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+      transform: perspective(1000px) rotateX(0deg);
+      transition: all 0.4s ease-in-out;
+      min-height: 350px;
+    }
+
+    .testimonial-card:hover {
+      transform: perspective(1000px) rotateX(5deg) rotateY(-5deg) scale(1.05);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+    }
+
+    
+    .bg-gradient-1 {
+      background: linear-gradient(135deg, #63b0dd, #928c87);
+    }
+
+    .bg-gradient-2 {
+      background: linear-gradient(135deg, #f08fdb, #575657);
+    }
+
+    .bg-gradient-3 {
+      background: linear-gradient(135deg, #8fdaf8, #53545580);
+    }
+
+    
+    .stars {
+      font-size: 1.3rem;
+      color: gold;
+      letter-spacing: 2px;
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+  
+  <header class="fixed inset-x-0 top-0 z-50 bg-black/30 backdrop-blur border-b border-white/5">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="h-16 flex items-center justify-between">
+        <a href="#home" class="flex items-center gap-3">
+          
+          <img id="siteLogo" src="logobg.png" alt="TM Digital Tech logo" class="h-20 w-20 object-contain rounded-md" />
+
+        </a>
+        <nav class="hidden md:flex gap-10 text-xl items-center">
+          <a href="#home" class="hover:text-purple-300">Home</a>
+          <a href="#about" class="hover:text-purple-300">About Us</a>
+          <a href="#services" class="hover:text-purple-300">Services</a>
+          <a href="#contact" class="hover:text-purple-300">Contact Us</a>
+        </nav>
+        <div class="hidden md:block">
+          <a href="#contact" class="px-5 py-3 text-sm rounded-lg bg-gradient-to-r from-purple-600 to-pink-500">CONTACT
+            US</a>
+        </div>
+        <button id="mobileBtn" class="md:hidden p-2 rounded bg-white/5">☰</button>
+      </div>
+      <div id="mobileMenu" class="hidden md:hidden pb-5">
+        <a class="block py-2" href="#home">Home</a>
+        <a class="block py-2" href="#about">About</a>
+        <a class="block py-2" href="#services">Services</a>
+        <a class="block py-2" href="#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+ >
+  <section id="home" class="relative pt-24 min-h-[88vh] overflow-hidden">
+    <canvas id="hero3d" class="hero-canvas"></canvas>
+    <div class="hero-content max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center min-h-[88vh]">
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-white/5 text-xs">Your Growth Partner</span>
+          <h1 class="mt-6 text-4xl md:text-5xl font-extrabold leading-tight">Build. Launch. Grow with <span
+              class="text-purple-300">TM Digital Tech</span></h1>
+          <p class="mt-4 text-white/80 max-w-xl">We create websites, run growth campaigns, design stunning visuals and
+            build beautiful product experiences.</p>
+          <div class="mt-6 flex gap-4">
+            <a href="#services"
+              class="px-5 py-3 text-lg rounded-lg bg-gradient-to-r from-purple-600 to-pink-500">EXPLORE SERVICES</a>
+            <a href="#contact" class="px-5 py-3 text-xl rounded-full border border-white/10">Contact Us</a>
+          </div>
+
+         
+          <div class="mt-8 flex items-center gap-4 glass rounded-xl p-3">
+            <img src="logobg.png" alt="home image" class="w-29 h-24 object-cover rounded-md" />
+            <div>
+              <p class="font-semibold">Trusted by Startups & SMEs</p>
+              <p class="text-sm text-white/70">Fast delivery • Clean design • Scalable tech</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="glass rounded-3xl p-4 border border-white/5 shadow-xl">
+            <img src="home.jpeg" alt="illustration" class="w-full h-72 object-cover rounded-2xl" />
+            <div class="mt-4 grid grid-cols-3 gap-3 text-center">
+              <div class="p-3 rounded-xl bg-white/5">
+                <div class="text-2xl font-bold">50+</div>
+                <div class="text-xs text-white/70">Projects</div>
+              </div>
+              <div class="p-3 rounded-xl bg-white/5">
+                <div class="text-2xl font-bold">20+</div>
+                <div class="text-xs text-white/70">Clients</div>
+              </div>
+              <div class="p-3 rounded-xl bg-white/5">
+                <div class="text-2xl font-bold">5★</div>
+                <div class="text-xs text-white/70">Reviews</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="about" class="py-20 bg-gradient-to-b from-black/40 to-black/20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <h2 class="text-3xl font-extrabold">About <span class="text-purple-300">Us</span></h2>
+        <p class="mt-4 text-white/80">TM Digital Tech is a full-stack digital studio providing web development, digital
+          marketing, graphic design and UI/UX services. We combine strategy, design and engineering to produce
+          measurable results.</p>
+        <ul class="mt-6 space-y-2 text-white/80">
+          <li>• Agile, transparent process</li>
+          <li>• SEO-friendly & scalable architecture</li>
+          <li>• Pixel-perfect, accessible design</li>
+        </ul>
+      </div>
+      <div>
+        <img src="office.jpg" alt="office" class="rounded-2xl w-full h-80 object-cover shadow-lg" />
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="services">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 ">
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="text-3xl font-extrabold">Our <span class="text-purple-300">Services</span></h2>
+        <p class="mt-3 text-white/80">Full-service digital solutions — from code to campaigns.</p>
+      </div>
+
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        
+        <article class="p-6 rounded-2xl glass border border-white/5">
+          <img src="web-design.jpg" alt="Web Dev" class="rounded-lg h-40 w-full object-cover" />
+          <h3 class="mt-4 font-semibold">Web Development</h3>
+          <p class="text-sm text-white/80">Well organized and easy to understand Web building tutorials with lots of
+            examples of how to use HTML, CSS, JavaScript, SQL, Python, PHP, Bootstrap, Java, XML and more.</p>
+        </article>
+
+        
+        <article class="p-6 rounded-2xl glass border border-white/5">
+          <img src="Digital-Marketing-image.jpeg" alt="Marketing" class="rounded-lg h-40 w-full object-cover" />
+          <h3 class="mt-4 font-semibold">Digital Marketing</h3>
+          <p class="text-sm text-white/80">Begin by understanding the core concepts of digital marketing, such as SEO,
+            content marketing, social media marketing, and email marketing. Numerous online resources and blogs, like
+            HubSpot and Moz, offer free guides and articles to get you started.</p>
+        </article>
+
+        
+        <article class="p-6 rounded-2xl glass border border-white/5">
+          <img src="graphic.jpg" alt="Graphic" class="rounded-lg h-40 w-full object-cover" />
+          <h3 class="mt-4 font-semibold">Graphic Design</h3>
+          <p class="text-sm text-white/80">Graphic design is the art of creating visual content, which includes using
+            typography, images, colors, and shapes to communicate a message. Its ultimate goal is to make information
+            easy to comprehend. We’re all visual creatures and graphic design is the result of that!</p>
+        </article>
+
+        
+        <article class="p-6 rounded-2xl glass border border-white/5">
+          <img src="uiux.jpg" alt="UIUX" class="rounded-lg h-40 w-full object-cover" />
+          <h3 class="mt-4 font-semibold">UI/UX Design</h3>
+          <p class="text-sm text-white/80">UI (User Interface) and UX (User Experience) are core disciplines in product
+            design that determine how people engage with digital products. While UI focuses on aesthetics and layout, UX
+            emphasizes the journey and satisfaction of the user.</p>
+        </article>
+      </div>
+
+      
+      <section class="py-5 position-relative" style="background: linear-gradient(135deg, #1f1c2c, #928dab);">
+        <div class="container">
+          <h3 class="text-center fw-bold text-white mb-5">💬 Client Feedback</h3>
+
+          <div class="row g-4">
+
+            
+            <div class="col-md-6">
+              <div class="testimonial-card text-center p-4 bg-gradient-1">
+                <img src="https://randomuser.me/api/portraits/women/44.jpg" class="rounded-full  mx-auto shadow-lg mb-3"
+                  alt="Client 1" width="90" height="90">
+                <h5 class="fw-bold text-white">Priya Sharma</h5>
+
+                
+                <div class="stars mb-2">
+                  ⭐⭐⭐⭐⭐
+                </div>
+
+                <p class="text-white-80 text-xl">
+                  “TM Digital Tech built our e-commerce platform with a sleek, modern design.
+                  Thanks to their **web development team**, our online sales grew by <b>45%</b> in 3 months.
+                  Their support is top-notch and they deliver on time.”
+                </p>
+              </div>
+            </div>
+
+            
+            <div class="col-md-6">
+              <div class="testimonial-card text-center p-4 bg-gradient-2">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" class="rounded-full mx-auto shadow-lg mb-3"
+                  alt="Client 2" width="90" height="90">
+                <h5 class="fw-bold text-white">Ravi Kumar</h5>
+
+                
+                <div class="stars mb-2">
+                  ⭐⭐⭐⭐☆
+                </div>
+
+                <p class="text-white-80 text-xl">
+                  “Their **digital marketing** campaigns boosted our visibility across social media
+                  and improved our SEO rankings. Today, <b>70% of our leads</b> come directly from their strategies.
+                  We couldn’t have asked for a better partner.”
+                </p>
+              </div>
+            </div>
+
+           
+            <div class="col-md-6 mx-auto">
+              <div class="testimonial-card text-center p-4 bg-gradient-3">
+                <img src="https://randomuser.me/api/portraits/women/68.jpg" class="rounded-full mx-auto shadow-lg mb-3"
+                  alt="Client 3" width="90" height="90">
+                <h5 class="fw-bold text-white">Anjali Verma</h5>
+
+                <!-- Rating -->
+                <div class="stars mb-2">
+                  ⭐⭐⭐⭐⭐
+                </div>
+
+                <p class="text-white-80 text-xl">
+                  “The **UI/UX team** redesigned our app with a clean and intuitive flow.
+                  Our customers now spend <b>3x more time</b> on the app and leave amazing reviews.
+                  TM Digital Tech knows how to combine design and business goals.”
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      
+      <section id="contact" class="py-16 bg-black/40">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-8">
+          <div>
+            <h2 class="text-3xl font-extrabold">Contact <span class="text-purple-300">Us</span></h2>
+            <p class="mt-3 text-white/80">Tell us about your project. We'll reply within 24 hours.</p>
+            <ul class="mt-6 space-y-3 text-white/80">
+              <li>✉️ hello@tmdigital.tech</li>
+              <li>📞 +91 9234567890</li>
+              <li>📍 Remote • India</li>
+            </ul>
+            <div class="col-8">
+              <div class="mapouter">
+                <iframe src="https://maps.google.com/maps?q=madurai&t=&z=13&ie=UTF8&iwloc=&output=embed" width="100%"
+                  height="350" style="border:0;" allowfullscreen="" loading="lazy">
+                </iframe>
+              </div>
+            </div>
+          </div>
+
+          <form class="glass rounded-2xl p-6 border border-white/5 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <input type="text" placeholder="Full name" class="p-3 rounded-lg bg-transparent border border-white/10" />
+              <input type="email" placeholder="Email" class="p-3 rounded-lg bg-transparent border border-white/10" />
+            </div>
+            <select class="w-full p-3 rounded-lg bg-transparent border border-white/10">
+              <option>Web Development</option>
+              <option>Digital Marketing</option>
+              <option>Graphic Design</option>
+              <option>UI/UX Design</option>
+              <option>Other</option>
+            </select>
+            <textarea rows="4" class="w-full p-3 rounded-lg bg-transparent border border-white/10"
+              placeholder="Message"></textarea>
+            <button class="w-full p-2 text-2xl rounded-xl bg-gradient-to-r from-purple-600 to-pink-500">Send
+              Message</button>
+          </form>
+        </div>
+      </section>
+
+      <footer class="py-2 border-t border-white/5">
+  <div class="max-w-8xl mx-auto px-4 lg:px-2 flex items-center justify-between">
+    
+    
+    <div>
+      <img src="logobg.png" alt="logo" class="h-15 w-20 object-contain rounded" />
+    </div>
+
+    
+    <div class="flex justify-center gap-5 text-lg">
+      <a href="https://facebook.com/YourCompany" target="_blank"
+        class="flex items-center gap-3 text-white hover:text-blue-500 whitespace-nowrap">
+        <div class="w-8 h-8 flex items-center justify-center rounded-full bg-white/10">
+          <i class="fab fa-facebook-f text-lg"></i>
+        </div>
+      </a>
+
+      <a href="https://twitter.com/YourCompany" target="_blank"
+        class="flex items-center gap-3 text-white hover:text-blue-400 whitespace-nowrap">
+        <div class="w-8 h-8 flex items-center justify-center rounded-full bg-white/10">
+          <i class="fab fa-twitter text-lg"></i>
+        </div>
+      </a>
+
+      <a href="https://instagram.com/YourCompany" target="_blank"
+        class="flex items-center gap-3 text-white hover:text-pink-500 whitespace-nowrap">
+        <div class="w-8 h-8 flex items-center justify-center rounded-full bg-white/10">
+          <i class="fab fa-instagram text-lg"></i>
+        </div>
+      </a>
+
+      <a href="https://linkedin.com/company/YourCompany" target="_blank"
+        class="flex items-center gap-3 text-white hover:text-blue-600 whitespace-nowrap">
+        <div class="w-8 h-8 flex items-center justify-center rounded-full bg-white/10">
+          <i class="fab fa-linkedin-in text-lg"></i>
+        </div>
+      </a>
+    </div>
+
+    
+    <div class="text-sm text-white/40 text-right">
+      © <span id="year"></span> TM Digital Tech · All rights reserved
+    </div>
+    
+  </div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+ <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+      <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+        document.getElementById('mobileBtn').addEventListener('click', () => document.getElementById('mobileMenu').classList.toggle('hidden'));
+        (function () {
+          const canvas = document.getElementById('hero3d');
+          const scene = new THREE.Scene();
+          const camera = new THREE.PerspectiveCamera(60, window.innerWidth / (window.innerHeight * 0.88), 0.1, 100);
+          camera.position.z = 6;
+          const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+          const setSize = () => renderer.setSize(window.innerWidth, window.innerHeight * 0.88);
+          setSize();
+
+          const knot = new THREE.Mesh(
+            new THREE.TorusKnotGeometry(1.1, 0.35, 140, 16),
+            new THREE.MeshStandardMaterial({ color: 0x9b5cf6, metalness: 0.55, roughness: 0.25 })
+          );
+          knot.position.set(2, 0.3, -1); scene.add(knot);
+
+          const particles = new THREE.Points(
+            new THREE.BufferGeometry(),
+            new THREE.PointsMaterial({ size: 0.03, transparent: true, opacity: 0.7 })
+          );
+          const pCount = 700, pos = new Float32Array(pCount * 3);
+          for (let i = 0; i < pCount; i++) { pos[i * 3 + 0] = (Math.random() - 0.5) * 14; pos[i * 3 + 1] = (Math.random() - 0.5) * 8; pos[i * 3 + 2] = (Math.random() - 0.5) * 8; }
+          particles.geometry.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+          scene.add(particles);
+
+          scene.add(new THREE.PointLight(0x8b5cf6, 1.6, 20)); scene.add(new THREE.AmbientLight(0xffffff, 0.2));
+          const clock = new THREE.Clock();
+          (function tick() {
+            const t = clock.getElapsedTime();
+            knot.rotation.x = t * 0.25; knot.rotation.y = t * 0.35;
+            particles.rotation.y = t * 0.02;
+            renderer.render(scene, camera);
+            requestAnimationFrame(tick);
+          })();
+          window.addEventListener('resize', () => { camera.aspect = window.innerWidth / (window.innerHeight * 0.88); camera.updateProjectionMatrix(); setSize(); });
+        })();
+
+        (function () {
+          const canvas = document.getElementById('services3d');
+          const scene = new THREE.Scene();
+          const camera = new THREE.PerspectiveCamera(55, canvas.clientWidth / 320, 0.1, 100);
+          camera.position.z = 3.2;
+          const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+          const setSize = () => renderer.setSize(canvas.clientWidth, 320);
+          setSize();
+
+         
+          const tex = new THREE.TextureLoader().load('LOGO_URL');
+          const plane = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 2.2), new THREE.MeshBasicMaterial({ map: tex, transparent: true }));
+          scene.add(plane);
+
+          const ring = new THREE.Mesh(new THREE.RingGeometry(1.45, 1.6, 64), new THREE.MeshBasicMaterial({ color: 0x9b5cf6, transparent: true, opacity: 0.6, side: THREE.DoubleSide }));
+          ring.rotation.x = Math.PI / 2.6; ring.position.z = -0.15; scene.add(ring);
+
+          const clock = new THREE.Clock();
+          (function tick() {
+            const t = clock.getElapsedTime();
+            plane.rotation.y = Math.sin(t * 0.5) * 0.35; plane.rotation.x = Math.cos(t * 0.4) * 0.12;
+            ring.scale.setScalar(1 + Math.sin(t * 1.4) * 0.03);
+            renderer.render(scene, camera);
+            requestAnimationFrame(tick);
+          })();
+
+          new ResizeObserver(() => setSize()).observe(canvas.parentElement);
+        })();
+      </script>
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
